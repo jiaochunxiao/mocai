@@ -1,6 +1,6 @@
 # 墨裁 · 公众号排版工坊
 
-写 Markdown，出一手好排版。本地优先的微信公众号排版与预览工具：左边写作，右边长出公众号成品，一键复制到公众号后台，也可通过本机代理存入草稿箱 / 直接发布。
+墨裁是本地优先的微信公众号 Markdown 排版工具。左侧写作，右侧预览。文章排版完成后，可复制到微信公众号后台继续编辑和发布。
 
 ![](https://img.shields.io/badge/theme-18%20套-23201C) ![](https://img.shields.io/badge/code%20theme-6%20套-B43A26)
 
@@ -20,32 +20,12 @@
 
 ```bash
 npm install
-npm run dev        # 开发模式 http://localhost:5173（复制/排版功能开箱即用）
+npm run dev        # 启动本地开发环境，默认端口 5173
 npm run build      # 产出 dist/
-npm run server     # 启动本机发布代理（仅一键发布需要），默认 http://127.0.0.1:8787
-npm start          # build + 单进程静态托管 + 发布代理
+npm run preview    # 在本机预览构建产物
 ```
 
-## 一键发布到公众号：可行性结论与配置
-
-**结论：可行，但有账号门槛。** 发布走的是微信官方「草稿箱 / 发布能力」接口，本工具通过 `server/index.mjs` 本机代理调用（AppSecret 不进前端、不落第三方服务器）：
-
-| 接口 | 用途 | 限制 |
-| --- | --- | --- |
-| `media/uploadimg` | 正文图片转存（外链图会被草稿接口过滤，代理自动改写） | ≤10MB/张 |
-| `material/add_material` | 封面上传为永久素材，取 `thumb_media_id` | 必填封面 |
-| `draft/add` | 新建草稿（未认证订阅号也可用） | 正文 <2 万字符 / <1M |
-| `freepublish/submit` | 提交发布，审核通过后自动群发 | **仅已认证公众号**；未认证账号请「存入草稿箱」后到后台手动群发 |
-
-配置步骤：
-
-1. 复制 `server/wx.config.example.json` 为 `server/wx.config.json`，填入 AppID / AppSecret（公众平台 › 设置与开发 › 基本配置）
-2. 在「基本配置 › IP 白名单」中加入本机**公网出口 IP**
-3. `npm run server` 后刷新页面，点右上角「发布」即可存草稿 / 提交发布
-
-常见错误已在代理里做了中文映射（40001 密钥错误、40164 IP 不在白名单、48001 接口无权限等）。
-
-> 说明：微信公众号未提供「绕过后台直接发表」的开放接口，所有路径最终都经由草稿箱 → 发布；自动发布仅对认证账号开放，这是平台侧限制，不是工具限制。个人未认证订阅号的推荐工作流是「一键存草稿 → 手机/后台预览 → 手动群发」。
+部署时将 `dist/` 上传到静态网站托管服务即可。
 
 ## 目录结构
 
@@ -55,21 +35,19 @@ src/
     renderer.ts        # 核心：markdown-it 定制渲染器，输出全内联样式 HTML
     themes/            # 主题契约 + 18 套文章主题 + 6 套代码高亮
     clipboard.ts       # 富文本复制（选区 execCommand + Clipboard API 兜底）
-    api.ts             # 发布代理客户端
     storage.ts         # 本地草稿 / 偏好
-  components/          # TopBar / Sidebar / Editor / Preview / 发布与设置弹层
+  components/          # TopBar / Sidebar / Editor / Preview / 设置弹层
   styles/app.css       # 工作台 UI（墨 · 纸 · 朱砂）
-server/index.mjs       # 本机发布代理（零依赖，Node 18+）
 ```
 
 ## 技术说明（微信兼容性）
 
 - 微信编辑器粘贴时丢弃 `class` 与伪元素，只保留 `style` —— 因此所有装饰（标题竖条、终端绿标题条、分隔线菱形等）全部用真实 `section/span` 元素实现，代码高亮色也在渲染时直接内联，全程不依赖 juice 类的事后内联
 - 粘贴方案为「隐藏节点选区 + `document.execCommand('copy')`」，Clipboard API 作为兜底
+- 粘贴或拖入墨裁的图片以 Base64 保存。发布时如有图片未带入，请在微信公众号后台上传。
 - 字号体系以 em 相对基准字号，工作台的「排版参数」改动会传导到全部主题
 
 ## 参考
 
 - [找Tab · 公众号排版](https://www.zhaotab.com/typeset)
 - [doocs/md](https://github.com/doocs/md)
-- [微信草稿箱接口 · 新建草稿](https://developers.weixin.qq.com/doc/subscription/api/draftbox/draftmanage/api_draft_add.html)

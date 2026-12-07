@@ -6,11 +6,9 @@ import Editor from './components/Editor'
 import Preview from './components/Preview'
 import StatusBar from './components/StatusBar'
 import SettingsDialog from './components/SettingsDialog'
-import PublishDialog from './components/PublishDialog'
 import { renderMarkdown } from './lib/renderer'
 import { getTheme } from './lib/themes'
 import { copyRichText, copyPlainText } from './lib/clipboard'
-import { fileToBase64, api } from './lib/api'
 import {
   loadDrafts,
   loadPrefs,
@@ -38,10 +36,8 @@ export default function App() {
   const [toast, setToast] = useState<{ msg: string; err: boolean; key: number } | null>(null)
   const [stampKey, setStampKey] = useState(0)
   const [showSettings, setShowSettings] = useState(false)
-  const [showPublish, setShowPublish] = useState(false)
   const [sidebarHidden, setSidebarHidden] = useState(false)
   const [editorPercent, setEditorPercent] = useState(46)
-  const [server, setServer] = useState({ online: false, configured: false })
 
   const previewRef = useRef<HTMLDivElement | null>(null)
   const editorView = useRef<EditorView | null>(null)
@@ -89,22 +85,6 @@ export default function App() {
   useEffect(() => {
     document.documentElement.setAttribute('data-ui', prefs.uiTheme)
   }, [prefs.uiTheme])
-
-  // ---------- 服务状态轮询 ----------
-  useEffect(() => {
-    let alive = true
-    const check = () =>
-      api
-        .status()
-        .then((s) => alive && setServer({ online: true, configured: s.configured }))
-        .catch(() => alive && setServer({ online: false, configured: false }))
-    check()
-    const t = window.setInterval(check, 30000)
-    return () => {
-      alive = false
-      window.clearInterval(t)
-    }
-  }, [])
 
   // ---------- 渲染 ----------
   const theme = useMemo(() => getTheme(prefs.themeId), [prefs.themeId])
@@ -236,13 +216,16 @@ export default function App() {
 
   const handlePasteImage = useCallback(
     (file: File) => {
-      fileToBase64(file).then((b64) => {
+      const reader = new FileReader()
+      reader.onload = () => {
         const view = editorView.current
         if (!view) return
         const pos = view.state.selection.main.to
-        view.dispatch({ changes: { from: pos, insert: `\n![${file.name}](data:${file.type};base64,${b64})\n` } })
-        showToast('图片已插入（base64，发布时会自动转存微信）')
-      })
+        view.dispatch({ changes: { from: pos, insert: `\n![${file.name}](${reader.result})\n` } })
+        showToast('图片已插入')
+      }
+      reader.onerror = () => showToast('图片读取失败', true)
+      reader.readAsDataURL(file)
     },
     [showToast],
   )
@@ -316,7 +299,6 @@ export default function App() {
     <div className="app">
       <TopBar
         onCopy={handleCopy}
-        onPublish={() => setShowPublish(true)}
         onImportFile={handleImportFile}
         onExport={handleExport}
         onSettings={() => setShowSettings(true)}
@@ -362,17 +344,8 @@ export default function App() {
           />
         </div>
       </div>
-      <StatusBar
-        wordCount={wordCount}
-        readMin={readMin}
-        savedAt={savedAt}
-        serverOnline={server.online}
-        serverConfigured={server.configured}
-      />
+      <StatusBar wordCount={wordCount} readMin={readMin} savedAt={savedAt} />
       {showSettings && <SettingsDialog prefs={prefs} onChange={patchPrefs} onClose={() => setShowSettings(false)} />}
-      {showPublish && (
-        <PublishDialog html={html} markdown={md} onClose={() => setShowPublish(false)} onToast={showToast} />
-      )}
       {toast && (
         <div className={`toast ${toast.err ? 'err' : ''}`} key={toast.key}>
           {toast.msg}

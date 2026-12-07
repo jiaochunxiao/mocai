@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 
 interface Props {
   onCopy: () => void
-  onPublish: () => void
   onImportFile: (file: File) => void
   onExport: (kind: 'html' | 'md' | 'html-source') => void
   onSettings: () => void
@@ -13,7 +12,6 @@ interface Props {
 
 export default function TopBar({
   onCopy,
-  onPublish,
   onImportFile,
   onExport,
   onSettings,
@@ -73,9 +71,6 @@ export default function TopBar({
           </div>
         )}
       </div>
-      <button className="btn outline" onClick={onPublish} title="存入公众号草稿箱或直接发布">
-        ↑ <span className="btn-text">发布</span>
-      </button>
       <button className="btn primary" onClick={onCopy} title="复制为公众号可粘贴的富文本">
         ⧉ <span className="btn-text">复制排版</span>
       </button>
