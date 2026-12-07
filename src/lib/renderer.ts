@@ -125,15 +125,11 @@ export function renderMarkdown(src: string, theme: Theme, userOpts?: Partial<Ren
   }
 
   // ---------- 标题 ----------
-  // 渲染完标题内部后把 inline/close 两个 token 置为哨兵，避免外层循环二次渲染
-  md.renderer.rules.heading_open = (tokens, idx, options, env, self) => {
-    const level = Number(tokens[idx].tag.slice(1)) as 1 | 2 | 3 | 4
-    const inline = tokens[idx + 1]
-    const html = inline && inline.children ? self.renderInline(inline.children, options, env) : ''
-    consume(tokens, idx + 1, 2)
-    const custom = theme.heading ? theme.heading(level, html) : ''
-    if (custom) return custom
-    return `<h${level} style="${s[`h${level}`]}">${html}</h${level}>`
+  md.renderer.rules.heading_open = (tokens, idx, options, _env, self) => {
+    const token = tokens[idx]
+    const level = Math.min(Number(token.tag.slice(1)), 4) as 1 | 2 | 3 | 4
+    token.attrSet('style', s[`h${level}`])
+    return self.renderToken(tokens, idx, options)
   }
   md.renderer.rules['__consumed' as never] = (() => '') as never
 
@@ -146,13 +142,21 @@ export function renderMarkdown(src: string, theme: Theme, userOpts?: Partial<Ren
     const inner = self.render(tokens.slice(idx + 1, close), options, env)
     stack.pop()
     consume(tokens, idx + 1, close - idx - 1)
-    if (theme.blockquoteWrap) return theme.blockquoteWrap(inner)
     return `<blockquote style="${s.blockquote}">${inner}`
   }
-  md.renderer.rules.blockquote_close = () => (theme.blockquoteWrap ? '' : '</blockquote>')
+  md.renderer.rules.blockquote_close = () => '</blockquote>'
 
   // ---------- 段落（引用块内用独立样式） ----------
-  md.renderer.rules.paragraph_open = (_t, _i, _o, env) => {
+  md.renderer.rules.paragraph_open = (tokens, idx, options, env, self) => {
+    const children = tokens[idx + 1]?.children
+    if (children?.length === 1 && children[0].type === 'image') {
+      const img = self.renderInline(children, options, env)
+      const title = children[0].attrGet('title')
+      const captionStyle = s.imgCaption ?? 'margin-top:.55em;font-size:.86em;line-height:1.55;color:#5F6368;'
+      const caption = title ? `<figcaption style="${captionStyle}">${md.utils.escapeHtml(title)}</figcaption>` : ''
+      consume(tokens, idx + 1, 2)
+      return `<figure style="text-align:center;margin:1.4em 0;">${img}${caption}</figure>\n`
+    }
     if ((env as Env).__bqStack?.length) return `<p style="${s.blockquoteP}">`
     return `<p style="${s.p};margin-bottom:${opts.paragraphSpace}px">`
   }
@@ -201,12 +205,7 @@ export function renderMarkdown(src: string, theme: Theme, userOpts?: Partial<Ren
     const token = tokens[idx]
     const src = token.attrGet('src') || ''
     const alt = token.children ? self.renderInlineAsText(token.children, options, env) : ''
-    const img = `<img src="${md.utils.escapeHtml(src)}" alt="${md.utils.escapeHtml(alt)}" style="${s.img}" />`
-    const caption =
-      alt && s.imgCaption
-        ? `<section style="${s.imgCaption}">${md.utils.escapeHtml(alt)}</section>`
-        : ''
-    return `<section style="text-align:center;margin:1.4em 0;">${img}${caption}</section>`
+    return `<img src="${md.utils.escapeHtml(src)}" alt="${md.utils.escapeHtml(alt)}" style="${s.img}" />`
   }
 
   // ---------- 分隔线 ----------
@@ -214,7 +213,7 @@ export function renderMarkdown(src: string, theme: Theme, userOpts?: Partial<Ren
 
   // ---------- 表格 ----------
   md.renderer.rules.table_open = () =>
-    `<section style="overflow-x:auto;margin:1.4em 0;">` + `<table style="${s.table}">`
+    `<section style="max-width:100%;overflow-x:auto;margin:1.4em 0;"><table style="${s.table}">`
   md.renderer.rules.table_close = () => '</table></section>'
   md.renderer.rules.th_open = (tokens, idx) =>
     `<th style="${s.th};${tokens[idx].attrGet('style') || ''}">`
@@ -233,14 +232,14 @@ export function renderMarkdown(src: string, theme: Theme, userOpts?: Partial<Ren
     const rows = footnotes
       .map(
         (f) =>
-          `<section style="margin-bottom:4px;">${f.index}. ${md.utils.escapeHtml(f.text)}：<span style="opacity:.6;">${md.utils.escapeHtml(f.href)}</span></section>`,
+          `<section style="margin-bottom:.3em;">${f.index}. ${md.utils.escapeHtml(f.text)}：${md.utils.escapeHtml(f.href)}</section>`,
       )
       .join('')
     footnotesHtml = `<section style="${s.footnote}"><section style="font-weight:bold;margin-bottom:8px;">引用链接</section>${rows}</section>`
   }
 
   const rootStyle =
-    `font-size:${opts.fontSize}px;line-height:${opts.lineHeight};` +
+    `font-size:${opts.fontSize}px;line-height:${opts.lineHeight};overflow-wrap:break-word;` +
     (opts.letterSpacing > 0 ? `letter-spacing:${opts.letterSpacing}px;` : '')
   const html = `<section style="${rootStyle}">${body}${footnotesHtml}</section>`
 

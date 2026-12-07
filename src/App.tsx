@@ -160,7 +160,7 @@ export default function App() {
       const doc = `<!doctype html>
 <html lang="zh-CN">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${name}</title>
-<style>body{margin:0;background:#f5f4f0;display:flex;justify-content:center;}main{max-width:677px;background:#fff;padding:32px 24px 60px;min-height:100vh;}</style>
+<style>body{margin:0;background:#f5f4f0;display:flex;justify-content:center;}main{min-width:0;max-width:677px;background:#fff;padding:32px 24px 60px;min-height:100vh;}</style>
 </head>
 <body><main>${html}</main></body>
 </html>`

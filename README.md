@@ -13,6 +13,7 @@
 - **外链转文末引用**：公众号不支持外链，正文链接自动转成 `[1]` 上标并在文末列出地址（可关闭）
 - **复制排版**：富文本一键复制，到公众号后台粘贴即可；另支持导出 HTML / Markdown / 复制 HTML 源码
 - **本地草稿**：多草稿管理 + 自动保存，全部存 localStorage，不上传任何服务器
+- **图片题注**：单独成段的图片可用 `![替代文本](photo.jpg "图片题注")` 添加题注。
 - **编辑体验**：CodeMirror 编辑器、常用语法工具栏、`Cmd/Ctrl+B / I / K` 快捷键、粘贴/拖拽图片自动转 base64、编辑-预览同步滚动、分栏拖拽、字数与阅读时长
 
 ## 快速开始
@@ -52,7 +53,7 @@ npm start          # build + 单进程静态托管 + 发布代理
 src/
   lib/
     renderer.ts        # 核心：markdown-it 定制渲染器，输出全内联样式 HTML
-    themes/            # 主题契约 + 12 套文章主题 + 6 套代码高亮
+    themes/            # 主题契约 + 18 套文章主题 + 6 套代码高亮
     clipboard.ts       # 富文本复制（选区 execCommand + Clipboard API 兜底）
     api.ts             # 发布代理客户端
     storage.ts         # 本地草稿 / 偏好

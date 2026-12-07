@@ -19,7 +19,7 @@ interface Props {
   hidden?: boolean
 }
 
-const MINI_MD = '## 标题样式\n\n正文**重点**、`code` 与一句话。\n\n> 引用样式'
+const MINI_MD = '# 写给读者的话\n\n## 文章小节\n\n从这里开始一段正文。\n\n> 留下一段引文。'
 
 /** 每套主题的真实样张缩略（只随主题计算一次） */
 function useThemeMinis(): Record<string, string> {
@@ -60,9 +60,11 @@ function ThemeGroup({
             key={t.id}
             className={`theme-card ${t.id === activeId ? 'active' : ''}`}
             title={t.desc}
+            aria-label={t.name}
+            aria-pressed={t.id === activeId}
             onClick={() => onSelect(t.id)}
           >
-            <div className="thumb">
+            <div className="thumb" aria-hidden="true">
               <div className="scale-box" dangerouslySetInnerHTML={{ __html: minis[t.id] ?? '' }} />
             </div>
             <div className="meta">

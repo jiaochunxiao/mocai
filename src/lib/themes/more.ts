@@ -1,23 +1,22 @@
 import type { Theme } from './types'
-import { SERIF, SANS, MONO, tableSet, footnoteSet, codeInlineSet, imgSet, DEFAULT_CODE_BLOCK } from './shared'
+import { SERIF, SANS, tableSet, footnoteSet, codeInlineSet, imgSet, DEFAULT_CODE_BLOCK } from './shared'
 
-/** 曙红：报刊红黑，衬线标题带双线，适合文化随笔 */
 export const shuhong: Theme = {
   id: 'shuhong',
   name: '曙红',
   category: 'classic',
-  desc: '报刊红黑，衬线标题带双线',
+  desc: '红黑报刊风，双边线围合主标题',
   styles: {
-    p: `margin:0;font-size:1em;color:#33302B;line-height:1.9;${SANS};text-align:justify;`,
-    h1: `margin:1.8em 0 1.2em;font-size:1.6em;font-weight:bold;color:#1C1916;text-align:center;${SERIF};line-height:1.5;`,
-    h2: `margin:2.2em 0 1.1em;font-size:1.3em;font-weight:bold;color:#1C1916;${SERIF};line-height:1.5;`,
+    p: `margin:0;font-size:1em;color:#33302B;line-height:1.9;${SANS};`,
+    h1: `margin:0 0 .95em;padding:.32em 0;border-top:4px solid #A32C22;border-bottom:1px solid #A32C22;font-size:1.9em;font-weight:750;color:#261C1A;line-height:1.38;${SERIF};`,
+    h2: `margin:1.65em 0 .7em;font-size:1.33em;font-weight:700;color:#8D2922;line-height:1.43;${SERIF};`,
     h3: `margin:1.8em 0 0.8em;font-size:1.12em;font-weight:bold;color:#9A2E20;${SERIF};`,
     h4: `margin:1.5em 0 0.7em;font-size:1em;font-weight:bold;color:#9A2E20;`,
     ul: `margin:1em 0;padding-left:1.5em;font-size:1em;color:#33302B;line-height:1.9;`,
     ol: `margin:1em 0;padding-left:1.7em;font-size:1em;color:#33302B;line-height:1.9;`,
     li: `margin-bottom:0.4em;`,
-    blockquote: `margin:1.8em 0;padding:13px 16px;border-left:3px solid #C03A2B;background:#FAF1EE;`,
-    blockquoteP: `margin:0;font-size:0.95em;color:#6B544C;line-height:1.9;`,
+    blockquote: `margin:1.5em 0;padding:.65em 1em;border-left:2px solid #A32C22;background:#FAF1EE;`,
+    blockquoteP: `margin:0;font-size:.98em;color:#6B544C;line-height:1.9;`,
     strong: `font-weight:bold;color:#A32A1C;`,
     em: `font-style:italic;`,
     del: `text-decoration:line-through;color:#A99A90;`,
@@ -32,28 +31,7 @@ export const shuhong: Theme = {
     th: tableSet('#E4D2CC', '#F7E8E4').th,
     td: tableSet('#E4D2CC', '#F7E8E4').td,
     hr: `border:none;border-top:1px solid #E4D2CC;margin:2.4em 0;`,
-    footnote: footnoteSet('#9B8D82', '#E4D2CC'),
-  },
-  heading: (level, html) => {
-    if (level === 1)
-      return (
-        `<section style="margin:2em 0 1.4em;text-align:center;">` +
-        `<span style="font-size:1.6em;font-weight:bold;color:#1C1916;${SERIF};line-height:1.5;">${html}</span>` +
-        `<span style="display:block;width:64px;height:3px;background:#C03A2B;margin:12px auto 0;"></span>` +
-        `<span style="display:block;width:96px;height:1px;background:#1C1916;margin:3px auto 0;"></span>` +
-        `</section>`
-      )
-    if (level === 2)
-      return (
-        `<section style="margin:2.3em 0 1.2em;">` +
-        `<section style="display:flex;align-items:center;">` +
-        `<span style="display:inline-block;width:9px;height:9px;background:#C03A2B;margin-right:11px;"></span>` +
-        `<span style="font-size:1.3em;font-weight:bold;color:#1C1916;${SERIF};line-height:1.5;">${html}</span>` +
-        `</section>` +
-        `<span style="display:block;border-top:1px solid #2A2622;margin-top:9px;"></span>` +
-        `</section>`
-      )
-    return ''
+    footnote: footnoteSet('#65524C', '#E4D2CC'),
   },
   hrHtml: () =>
     `<section style="display:flex;align-items:center;justify-content:center;margin:2.5em 0;">` +
@@ -63,23 +41,22 @@ export const shuhong: Theme = {
     `</section>`,
 }
 
-/** 石墨：极简灰 + 等宽细节，适合工具与评测 */
 export const shimo: Theme = {
   id: 'shimo',
   name: '石墨',
   category: 'classic',
-  desc: '极简灰调，深灰引用卡',
+  desc: '灰白章节条，适合资料整理',
   styles: {
     p: `margin:0;font-size:1em;color:#3A3A3A;line-height:1.85;${SANS};`,
-    h1: `margin:1.7em 0 1.1em;font-size:1.55em;font-weight:bold;color:#232323;text-align:center;line-height:1.4;`,
-    h2: `margin:2.1em 0 1em;font-size:1.28em;font-weight:bold;color:#232323;line-height:1.4;`,
+    h1: `margin:0 0 .95em;font-size:1.77em;font-weight:700;color:#26292B;line-height:1.36;${SANS};`,
+    h2: `margin:1.65em 0 .72em;padding:.38em .64em;border-left:3px solid #4A4D50;background:#EEF0F1;font-size:1.26em;font-weight:700;color:#26292B;line-height:1.42;${SANS};`,
     h3: `margin:1.7em 0 0.8em;font-size:1.12em;font-weight:bold;color:#4A4A4A;`,
     h4: `margin:1.5em 0 0.7em;font-size:1em;font-weight:bold;color:#4A4A4A;`,
     ul: `margin:1em 0;padding-left:1.4em;font-size:1em;color:#3A3A3A;line-height:1.85;`,
     ol: `margin:1em 0;padding-left:1.6em;font-size:1em;color:#3A3A3A;line-height:1.85;`,
     li: `margin-bottom:0.35em;`,
-    blockquote: `margin:1.6em 0;padding:13px 16px;border-left:3px solid #4A4A4A;background:#3A3A3A;border-radius:0 8px 8px 0;`,
-    blockquoteP: `margin:0;font-size:0.95em;color:#D8D8D8;line-height:1.8;`,
+    blockquote: `margin:1.5em 0;padding:.75em 1em;border:1px solid #D5D9DC;border-left:4px solid #44484B;background:#F0F2F3;`,
+    blockquoteP: `margin:0;font-size:.98em;color:#45494B;line-height:1.84;`,
     strong: `font-weight:bold;color:#1E1E1E;`,
     em: `font-style:italic;`,
     del: `text-decoration:line-through;color:#9C9C9C;`,
@@ -94,49 +71,26 @@ export const shimo: Theme = {
     th: tableSet('#DCDCDC', '#F2F2F2').th,
     td: tableSet('#DCDCDC', '#F2F2F2').td,
     hr: `border:none;border-top:1px solid #DEDEDE;margin:2.2em 0;`,
-    footnote: footnoteSet('#8A8A8A', '#DEDEDE'),
+    footnote: footnoteSet('#515559', '#DEDEDE'),
   },
-  heading: (level, html) => {
-    if (level === 2)
-      return (
-        `<section style="margin:2.2em 0 1.1em;display:flex;align-items:center;">` +
-        `<span style="display:inline-block;width:5px;height:1.05em;background:#4A4A4A;margin-right:10px;"></span>` +
-        `<span style="font-size:1.28em;font-weight:bold;color:#232323;line-height:1.4;">${html}</span>` +
-        `<span style="flex:1;margin-left:14px;border-top:1px solid #DEDEDE;"></span>` +
-        `</section>`
-      )
-    if (level === 3)
-      return (
-        `<section style="margin:1.8em 0 0.8em;display:flex;align-items:center;">` +
-        `<span style="color:#9C9C9C;${MONO};margin-right:8px;font-size:0.9em;">##</span>` +
-        `<span style="font-size:1.12em;font-weight:bold;color:#4A4A4A;">${html}</span>` +
-        `</section>`
-      )
-    return ''
-  },
-  blockquoteWrap: (inner) =>
-    `<section style="margin:1.6em 0;padding:13px 16px;border-left:3px solid #757575;background:#3A3A3A;border-radius:0 8px 8px 0;">` +
-    inner +
-    `</section>`,
 }
 
-/** 黛蓝：普鲁士蓝色块标题，沉稳的科技蓝 */
 export const dailan: Theme = {
   id: 'dailan',
   name: '黛蓝',
   category: 'tech',
-  desc: '普鲁士蓝色块标题，沉稳',
+  desc: '普鲁士蓝章节条，沉稳的科技排版',
   styles: {
     p: `margin:0;font-size:1em;color:#37414C;line-height:1.85;${SANS};`,
-    h1: `margin:1.7em 0 1.1em;font-size:1.58em;font-weight:bold;color:#1C3040;text-align:center;line-height:1.4;`,
-    h2: `margin:2.1em 0 1em;font-size:1.28em;font-weight:bold;color:#1C3040;line-height:1.4;`,
+    h1: `margin:0 0 1em;font-size:1.88em;font-weight:750;color:#1C3040;line-height:1.33;${SANS};`,
+    h2: `margin:1.62em 0 .76em;padding:.32em .62em;border-bottom:2px solid #2F5D8C;background:#EBF1F7;font-size:1.28em;font-weight:700;color:#23486E;line-height:1.44;${SANS};`,
     h3: `margin:1.7em 0 0.8em;font-size:1.13em;font-weight:bold;color:#2F5D8C;`,
     h4: `margin:1.5em 0 0.7em;font-size:1em;font-weight:bold;color:#2F5D8C;`,
     ul: `margin:1em 0;padding-left:1.4em;font-size:1em;color:#37414C;line-height:1.85;`,
     ol: `margin:1em 0;padding-left:1.6em;font-size:1em;color:#37414C;line-height:1.85;`,
     li: `margin-bottom:0.35em;`,
-    blockquote: `margin:1.6em 0;padding:12px 16px;border-left:3px solid #2F5D8C;background:#F0F5FA;`,
-    blockquoteP: `margin:0;font-size:0.95em;color:#4A5E72;line-height:1.8;`,
+    blockquote: `margin:1.5em 0;padding:.7em 1em;border-left:3px solid #50739E;background:#F2F6FA;`,
+    blockquoteP: `margin:0;font-size:.98em;color:#4A5E72;line-height:1.8;`,
     strong: `font-weight:bold;color:#24507C;`,
     em: `font-style:italic;`,
     del: `text-decoration:line-through;color:#9AA8B5;`,
@@ -151,24 +105,7 @@ export const dailan: Theme = {
     th: tableSet('#D8E2EC', '#EFF5FA').th,
     td: tableSet('#D8E2EC', '#EFF5FA').td,
     hr: `border:none;border-top:1px solid #DCE5EE;margin:2.2em 0;`,
-    footnote: footnoteSet('#8795A5', '#D8E2EC'),
-  },
-  heading: (level, html) => {
-    if (level === 2)
-      return (
-        `<section style="margin:2.2em 0 1.1em;display:flex;align-items:center;background:#2F5D8C;border-radius:4px;padding:9px 14px;">` +
-        `<span style="color:#A8C8E8;${MONO};margin-right:10px;font-weight:bold;">§</span>` +
-        `<span style="font-size:1.22em;font-weight:bold;color:#F2F7FC;line-height:1.4;">${html}</span>` +
-        `</section>`
-      )
-    if (level === 3)
-      return (
-        `<section style="margin:1.8em 0 0.8em;display:flex;align-items:center;">` +
-        `<span style="display:inline-block;width:7px;height:7px;border:2px solid #2F5D8C;margin-right:9px;"></span>` +
-        `<span style="font-size:1.13em;font-weight:bold;color:#2F5D8C;">${html}</span>` +
-        `</section>`
-      )
-    return ''
+    footnote: footnoteSet('#4C5E71', '#D8E2EC'),
   },
   hrHtml: () =>
     `<section style="margin:2.4em 0;">` +
@@ -177,23 +114,22 @@ export const dailan: Theme = {
     `</section>`,
 }
 
-/** 夜航：深藏青引用卡，冷静的深夜码字感 */
 export const yehang: Theme = {
   id: 'yehang',
   name: '夜航',
   category: 'tech',
-  desc: '深藏青引用卡，夜航静谧',
+  desc: '藏青细线与冷蓝引用，安静的深夜笔记',
   styles: {
     p: `margin:0;font-size:1em;color:#3B4654;line-height:1.85;${SANS};`,
-    h1: `margin:1.7em 0 1.1em;font-size:1.55em;font-weight:bold;color:#16283C;text-align:center;line-height:1.4;`,
-    h2: `margin:2.1em 0 1em;font-size:1.28em;font-weight:bold;color:#16283C;line-height:1.4;`,
+    h1: `margin:0 0 1em;padding-bottom:.45em;border-bottom:1px solid #7E96AC;font-size:1.86em;font-weight:720;color:#16283C;line-height:1.37;${SANS};`,
+    h2: `margin:1.65em 0 .7em;font-size:1.28em;font-weight:700;color:#223F62;line-height:1.42;${SANS};`,
     h3: `margin:1.7em 0 0.8em;font-size:1.12em;font-weight:bold;color:#2C5A8C;`,
     h4: `margin:1.5em 0 0.7em;font-size:1em;font-weight:bold;color:#2C5A8C;`,
     ul: `margin:1em 0;padding-left:1.4em;font-size:1em;color:#3B4654;line-height:1.85;`,
     ol: `margin:1em 0;padding-left:1.6em;font-size:1em;color:#3B4654;line-height:1.85;`,
     li: `margin-bottom:0.35em;`,
-    blockquote: `margin:1.6em 0;padding:13px 16px;border-radius:8px;background:#1E3A5F;`,
-    blockquoteP: `margin:0;font-size:0.95em;color:#D7E3F0;line-height:1.8;`,
+    blockquote: `margin:1.5em 0;padding:.75em 1.05em;border-top:3px solid #1E3A5F;background:#EAF0F7;`,
+    blockquoteP: `margin:0;font-size:.98em;color:#3D526B;line-height:1.84;`,
     strong: `font-weight:bold;color:#16283C;`,
     em: `font-style:italic;`,
     del: `text-decoration:line-through;color:#9AA8B8;`,
@@ -208,49 +144,26 @@ export const yehang: Theme = {
     th: tableSet('#D9E2ED', '#F0F4F9').th,
     td: tableSet('#D9E2ED', '#F0F4F9').td,
     hr: `border:none;border-top:1px solid #DFE7F0;margin:2.2em 0;`,
-    footnote: footnoteSet('#8794A6', '#D9E2ED'),
+    footnote: footnoteSet('#4D6078', '#D9E2ED'),
   },
-  heading: (level, html) => {
-    if (level === 2)
-      return (
-        `<section style="margin:2.2em 0 1.2em;">` +
-        `<span style="font-size:1.28em;font-weight:bold;color:#16283C;line-height:1.4;">${html}</span>` +
-        `<span style="display:block;height:3px;border-radius:2px;margin-top:9px;background:linear-gradient(90deg,#1E3A5F,#7FA3C8 60%,rgba(255,255,255,0));"></span>` +
-        `</section>`
-      )
-    if (level === 3)
-      return (
-        `<section style="margin:1.8em 0 0.8em;display:flex;align-items:center;">` +
-        `<span style="color:#2C5A8C;margin-right:8px;font-size:0.95em;">✦</span>` +
-        `<span style="font-size:1.12em;font-weight:bold;color:#2C5A8C;">${html}</span>` +
-        `</section>`
-      )
-    return ''
-  },
-  blockquoteWrap: (inner) =>
-    `<section style="margin:1.6em 0;padding:13px 16px;border-radius:8px;background:#1E3A5F;">` +
-    `<span style="display:block;font-size:1.3em;color:#7FA3C8;line-height:1;">❞</span>` +
-    inner +
-    `</section>`,
 }
 
-/** 蔷薇：玫瑰粉，柔和的种草与测评 */
 export const qiangwei: Theme = {
   id: 'qiangwei',
   name: '蔷薇',
   category: 'life',
-  desc: '玫瑰粉圆点标题，柔和甜美',
+  desc: '玫瑰粉细线与浅色引文，适合测评',
   styles: {
     p: `margin:0;font-size:1em;color:#4A3B40;line-height:1.9;${SANS};`,
-    h1: `margin:1.8em 0 1.2em;font-size:1.55em;font-weight:bold;color:#3C2E33;text-align:center;line-height:1.5;`,
-    h2: `margin:2.2em 0 1.1em;font-size:1.3em;font-weight:bold;color:#3C2E33;line-height:1.5;`,
+    h1: `margin:0 0 1em;padding-bottom:.38em;border-bottom:2px solid #B67482;font-size:1.85em;font-weight:700;color:#51353E;line-height:1.4;${SERIF};`,
+    h2: `margin:1.65em 0 .73em;font-size:1.3em;font-weight:700;color:#8B4052;line-height:1.45;${SERIF};`,
     h3: `margin:1.8em 0 0.8em;font-size:1.12em;font-weight:bold;color:#B34E63;`,
     h4: `margin:1.5em 0 0.7em;font-size:1em;font-weight:bold;color:#B34E63;`,
     ul: `margin:1em 0;padding-left:1.5em;font-size:1em;color:#4A3B40;line-height:1.9;`,
     ol: `margin:1em 0;padding-left:1.7em;font-size:1em;color:#4A3B40;line-height:1.9;`,
     li: `margin-bottom:0.4em;`,
-    blockquote: `margin:1.8em 0;padding:13px 16px;border-left:3px solid #D98A9C;border-radius:0 10px 10px 0;background:#FBF0F2;`,
-    blockquoteP: `margin:0;font-size:0.95em;color:#6E545C;line-height:1.9;`,
+    blockquote: `margin:1.48em 0;padding:.72em 1em;border:1px solid #E5C3CC;background:#FAF1F3;`,
+    blockquoteP: `margin:0;font-size:.98em;color:#6E545C;line-height:1.9;`,
     strong: `font-weight:bold;color:#A34B5E;`,
     em: `font-style:italic;`,
     del: `text-decoration:line-through;color:#B09AA0;`,
@@ -261,24 +174,12 @@ export const qiangwei: Theme = {
     codeRadius: '8px',
     codeFooter: `text-align:right;padding:5px 12px;font-size:11px;color:#B09AA0;`,
     img: imgSet('12px'),
+    imgCaption: `margin-top:.62em;font-size:.88em;line-height:1.55;color:#6A505A;`,
     table: tableSet('#EDD6DC', '#FBF0F2').table,
     th: tableSet('#EDD6DC', '#FBF0F2').th,
     td: tableSet('#EDD6DC', '#FBF0F2').td,
     hr: `border:none;border-top:1px dashed #E3C3CB;margin:2.4em 0;`,
-    footnote: footnoteSet('#9C868D', '#EDD6DC'),
-  },
-  heading: (level, html) => {
-    if (level === 2)
-      return (
-        `<section style="margin:2.3em 0 1.2em;">` +
-        `<section style="display:flex;align-items:center;">` +
-        `<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#C2586E;margin-right:10px;"></span>` +
-        `<span style="font-size:1.3em;font-weight:bold;color:#3C2E33;line-height:1.5;">${html}</span>` +
-        `</section>` +
-        `<span style="display:block;height:2px;border-radius:1px;background:#E8B7C2;margin-top:9px;"></span>` +
-        `</section>`
-      )
-    return ''
+    footnote: footnoteSet('#6A505A', '#EDD6DC'),
   },
   hrHtml: () =>
     `<section style="display:flex;align-items:center;justify-content:center;margin:2.5em 0;">` +
@@ -288,48 +189,37 @@ export const qiangwei: Theme = {
     `</section>`,
 }
 
-/** 琥珀：琥珀金菱形标题，复古暖调 */
 export const hupo: Theme = {
   id: 'hupo',
   name: '琥珀',
   category: 'life',
-  desc: '琥珀金菱形标题，复古暖调',
+  desc: '琥珀金双线和居中宋体，适合复古随笔',
   styles: {
     p: `margin:0;font-size:1em;color:#4E4436;line-height:1.9;${SANS};`,
-    h1: `margin:1.8em 0 1.2em;font-size:1.55em;font-weight:bold;color:#3B3222;text-align:center;line-height:1.5;`,
-    h2: `margin:2.2em 0 1.1em;font-size:1.3em;font-weight:bold;color:#3B3222;line-height:1.5;`,
+    h1: `margin:0 0 .98em;padding:.28em 0;border-top:3px double #9B782F;border-bottom:1px solid #D6BB83;font-size:1.86em;font-weight:700;color:#473821;line-height:1.4;text-align:center;${SERIF};`,
+    h2: `margin:1.65em 0 .74em;font-size:1.31em;font-weight:700;color:#74551D;line-height:1.45;${SERIF};`,
     h3: `margin:1.8em 0 0.8em;font-size:1.12em;font-weight:bold;color:#8A6A14;`,
     h4: `margin:1.5em 0 0.7em;font-size:1em;font-weight:bold;color:#8A6A14;`,
     ul: `margin:1em 0;padding-left:1.5em;font-size:1em;color:#4E4436;line-height:1.9;`,
     ol: `margin:1em 0;padding-left:1.7em;font-size:1em;color:#4E4436;line-height:1.9;`,
     li: `margin-bottom:0.4em;`,
-    blockquote: `margin:1.8em 0;padding:13px 16px;border-left:3px solid #C08A1E;border-radius:0 8px 8px 0;background:#FAF3E3;`,
-    blockquoteP: `margin:0;font-size:0.95em;color:#6B5E45;line-height:1.9;`,
+    blockquote: `margin:1.52em 0;padding:.75em 1em;border-left:3px solid #A88639;background:#FAF4E5;`,
+    blockquoteP: `margin:0;font-size:.98em;color:#6B5E45;line-height:1.9;`,
     strong: `font-weight:bold;color:#8A6A14;`,
     em: `font-style:italic;`,
     del: `text-decoration:line-through;color:#AC9F87;`,
-    link: `color:#9A7316;text-decoration:none;border-bottom:1px solid rgba(154,115,22,.4);`,
+    link: `color:#75571B;text-decoration:none;border-bottom:1px solid rgba(154,115,22,.4);`,
     codeInline: codeInlineSet('#F6EDD8', '#8A6A14'),
     pre: `margin:1.5em 0;`,
     codeBlock: DEFAULT_CODE_BLOCK,
     codeRadius: '6px',
     codeFooter: `text-align:right;padding:5px 12px;font-size:11px;color:#AC9F87;`,
     img: imgSet('8px'),
+    imgCaption: `margin-top:.62em;font-size:.88em;line-height:1.55;color:#635337;`,
     table: tableSet('#E8DCC0', '#FAF3E3').table,
     th: tableSet('#E8DCC0', '#FAF3E3').th,
     td: tableSet('#E8DCC0', '#FAF3E3').td,
     hr: `border:none;border-top:1px solid #E8DCC0;margin:2.4em 0;`,
-    footnote: footnoteSet('#9E9077', '#E8DCC0'),
-  },
-  heading: (level, html) => {
-    if (level === 2)
-      return (
-        `<section style="margin:2.3em 0 1.2em;display:flex;align-items:center;">` +
-        `<span style="display:inline-block;width:9px;height:9px;background:#C08A1E;transform:rotate(45deg);margin-right:11px;"></span>` +
-        `<span style="font-size:1.3em;font-weight:bold;color:#3B3222;line-height:1.5;">${html}</span>` +
-        `<span style="flex:1;margin-left:13px;height:2px;background:linear-gradient(90deg,#D8B75A,rgba(216,183,90,0));"></span>` +
-        `</section>`
-      )
-    return ''
+    footnote: footnoteSet('#635337', '#E8DCC0'),
   },
 }

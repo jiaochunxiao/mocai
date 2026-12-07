@@ -33,7 +33,7 @@ export interface ThemeStyles {
   /** 代码块底部语言徽标 */
   codeFooter: string
   img: string
-  /** 图片题注 */
+  /** 独立图片的 Markdown 标题作为题注时使用的样式 */
   imgCaption?: string
   table: string
   th: string
@@ -52,12 +52,8 @@ export interface Theme {
   /** 主题主色（侧栏卡片色点等 UI 提示用） */
   accent?: string
   styles: ThemeStyles
-  /** 自定义标题结构（返回完整 HTML，装饰用真实 span 实现） */
-  heading?: (level: 1 | 2 | 3 | 4, html: string) => string
   /** 自定义分隔线（返回完整 HTML） */
   hrHtml?: () => string
-  /** 自定义引用块包裹（inner 为渲染好的内部 HTML） */
-  blockquoteWrap?: (inner: string) => string
 }
 
 export interface CodeTheme {
